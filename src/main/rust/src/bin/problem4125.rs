@@ -1,6 +1,21 @@
+use std::collections::HashSet;
+
 // https://leetcode.com/problems/find-the-mirror-exception/description/
 pub fn find_mirror_exception(nums: Vec<i32>) -> i32 {
-    todo!()
+    let set: HashSet<i32> = nums.iter().map(|&num| num).collect();
+    for num in &nums {
+        let rev: i32 = num
+            .to_string()
+            .chars()
+            .rev()
+            .collect::<String>()
+            .parse()
+            .unwrap();
+        if !set.contains(&rev) {
+            return *num;
+        }
+    }
+    -1
 }
 
 fn main() {
