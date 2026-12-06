@@ -2,7 +2,7 @@ use std::collections::HashSet;
 
 // https://leetcode.com/problems/find-the-mirror-exception/description/
 pub fn find_mirror_exception(nums: Vec<i32>) -> i32 {
-    let set: HashSet<i32> = nums.iter().map(|&num| num).collect();
+    let nums: HashSet<i32> = nums.into_iter().collect();
     for num in &nums {
         let rev: i32 = num
             .to_string()
@@ -11,7 +11,7 @@ pub fn find_mirror_exception(nums: Vec<i32>) -> i32 {
             .collect::<String>()
             .parse()
             .unwrap();
-        if !set.contains(&rev) {
+        if !nums.contains(&rev) {
             return *num;
         }
     }
