@@ -1,5 +1,19 @@
+use std::collections::HashMap;
+
+use itertools::Itertools;
+
 pub fn total_score(word: String, chars: String, limits: Vec<i32>) -> i32 {
-    todo!()
+    let word_map: HashMap<char, i32> = word
+        .chars()
+        .counts()
+        .into_iter()
+        .map(|(ch, count)| (ch, count as i32))
+        .collect();
+    chars
+        .chars()
+        .zip(limits)
+        .filter_map(|(ch, limit)| word_map.get(&ch).map(|&count| count.min(limit)))
+        .sum()
 }
 
 fn main() {
