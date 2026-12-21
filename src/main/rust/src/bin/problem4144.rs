@@ -1,5 +1,15 @@
 pub fn extremum_ratio_sum(nums: Vec<i32>) -> f64 {
-    todo!()
+    let mut answer = 0.0;
+    for i in 0..nums.len() {
+        let mut min = f64::MAX;
+        let mut max = f64::MIN;
+        for j in i..nums.len() {
+            min = min.min(nums[j] as f64);
+            max = max.max(nums[j] as f64);
+            answer += max / min;
+        }
+    }
+    answer
 }
 
 fn main() {
